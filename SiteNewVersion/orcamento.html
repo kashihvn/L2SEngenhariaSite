@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Simulador de Orçamento de Obra | L2S Engenharia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Simule o orçamento da sua obra ou reforma em poucos minutos: escolha o serviço, a metragem e o padrão de acabamento. L2S Engenharia, São Paulo e Grande SP." />
+  <meta name="theme-color" content="#11171d" />
+
+  <!-- ATENÇÃO: confira se este é o endereço real do site (veja o README). -->
+  <link rel="canonical" href="https://l2sengenharia.com.br/orcamento.html" />
+  <link rel="icon" href="images/logoicon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="L2S Engenharia e Construções" />
+  <meta property="og:title" content="Simulador de Orçamento de Obra | L2S Engenharia" />
+  <meta property="og:description" content="Descubra em poucos minutos uma estimativa para a sua obra ou reforma." />
+  <meta property="og:url" content="https://l2sengenharia.com.br/orcamento.html" />
+  <meta property="og:image" content="https://l2sengenharia.com.br/images/banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>document.documentElement.className += ' js';</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+</head>
+<body class="is-preload pagina-orcamento">
+
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <div id="page-wrapper">
+
+    <!-- Cabeçalho -->
+    <header id="header">
+      <h1><a href="index.html"><img src="images/logonosub.png" alt="L2S Engenharia" class="logo-cabecalho" /></a></h1>
+      <nav id="nav">
+        <ul>
+          <li class="special">
+            <a href="#menu" class="menuToggle"><span>Menu</span></a>
+            <div id="menu">
+              <ul>
+                <li><a href="index.html">Página Inicial</a></li>
+                <li><a href="index.html#servicos">Serviços</a></li>
+                <li><a href="orcamento.html">Simular Orçamento</a></li>
+                <li><a href="#footer" class="scrolly">Fale Conosco</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+
+      <!-- Topo da página -->
+      <section class="pagina-topo">
+        <div class="conteudo conteudo-estreito">
+          <p class="sec-etiqueta">Orçamento</p>
+          <h1>Simule o orçamento da sua obra</h1>
+          <p class="sec-lead">Faça uma simulação rápida do seu projeto! Preencha os dados abaixo para receber uma estimativa instantânea de custo. Vale lembrar que este valor é uma previsão inicial para ajudar no seu planejamento, e o orçamento exato será definido após uma visita técnica.</p>
+        </div>
+      </section>
+
+      <!-- Simulador -->
+      <section id="simulador" class="sec sec-claro simulador-sec">
+        <div class="conteudo simulador-layout">
+
+          <div class="simulador-card">
+            <h2>Dados do projeto</h2>
+
+            <form id="form-simulador" novalidate>
+              <div class="campos">
+
+                <div class="campo campo-largo">
+                  <label for="servico">Tipo de serviço</label>
+                  <select id="servico" name="servico" aria-required="true" aria-describedby="erro-servico"></select>
+                  <p class="campo-erro" id="erro-servico" hidden></p>
+                </div>
+
+                <div class="campo">
+                  <label for="area">Metragem (m²)</label>
+                  <input type="number" id="area" name="area" inputmode="decimal" step="any" placeholder="Ex: 50" aria-required="true" aria-describedby="erro-area" />
+                  <p class="campo-erro" id="erro-area" hidden></p>
+                </div>
+
+                <div class="campo">
+                  <label for="acabamento">Padrão de acabamento</label>
+                  <select id="acabamento" name="acabamento" aria-required="true" aria-describedby="erro-acabamento"></select>
+                  <p class="campo-erro" id="erro-acabamento" hidden></p>
+                </div>
+
+                <div class="campo campo-largo">
+                  <label for="cidade">Local da obra</label>
+                  <select id="cidade" name="cidade" aria-required="true" aria-describedby="erro-cidade"></select>
+                  <p class="campo-erro" id="erro-cidade" hidden></p>
+                </div>
+
+                <div class="campo campo-largo">
+                  <label for="descricao">Detalhes do serviço <span class="opcional">(opcional)</span></label>
+                  <textarea id="descricao" name="descricao" rows="4" maxlength="600" placeholder="Ex: Gostaria de incluir pintura externa; pretendo iniciar a obra em 2 meses; o terreno já está limpo para construir..."></textarea>
+                </div>
+
+              </div>
+
+              <!-- Resultado -->
+              <div class="resultado" id="resultado-box" role="status" aria-live="polite" hidden>
+                <span class="resultado-rotulo">Estimativa do projeto</span>
+                <p class="resultado-valor" id="valor-total"></p>
+                <p class="resultado-resumo" id="resultado-resumo"></p>
+                <p class="resultado-aviso">*Valor aproximado, calculado com base nos dados informados. O orçamento exato é definido após a visita técnica.</p>
+              </div>
+
+              <div class="form-acoes">
+                <button type="submit" id="btn-calcular" class="btn btn-primario btn-bloco">Simular orçamento</button>
+                <button type="button" id="btn-whatsapp" class="btn btn-whatsapp btn-bloco" hidden><i class="icon brands fa-whatsapp" aria-hidden="true"></i>Enviar para o WhatsApp</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="simulador-lateral" aria-label="Informações sobre o simulador">
+            <div class="lateral-card">
+              <h2>Em 3 passos</h2>
+              <ol class="lateral-passos">
+                <li><span aria-hidden="true">1</span>Preencha os dados do seu projeto.</li>
+                <li><span aria-hidden="true">2</span>Veja a faixa de valor estimada.</li>
+                <li><span aria-hidden="true">3</span>Envie para o nosso WhatsApp e agende a visita técnica.</li>
+              </ol>
+            </div>
+
+            <div class="lateral-card lateral-contato">
+              <h2>Prefere falar direto?</h2>
+              <p>Solicite uma visita técnica ou orçamento sem compromisso.</p>
+              <a href="#footer" data-whatsapp class="btn btn-whatsapp btn-bloco"><i class="icon brands fa-whatsapp" aria-hidden="true"></i>Chamar no WhatsApp</a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="footer" class="rodape">
+      <div class="conteudo rodape-grid">
+        <div class="rodape-marca">
+          <img src="images/logonosub.png" alt="L2S Engenharia" class="logo-rodape" />
+          <p>L2S Engenharia e Construções. Construindo com qualidade, confiança e compromisso.</p>
+        </div>
+
+        <div>
+          <h3>Navegue</h3>
+          <ul class="rodape-lista">
+            <li><a href="index.html#sobre">Quem somos</a></li>
+            <li><a href="index.html#servicos">Serviços</a></li>
+            <li><a href="index.html#depoimentos">Depoimentos</a></li>
+            <li><a href="orcamento.html">Simular orçamento</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Fale conosco</h3>
+          <ul class="rodape-lista">
+            <li>
+              <a href="mailto:contato@l2sengenharia.com.br" data-email><i class="icon solid fa-envelope" aria-hidden="true"></i><span data-texto="email">contato@l2sengenharia.com.br</span></a>
+            </li>
+            <li>
+              <a href="#footer" data-whatsapp><i class="icon brands fa-whatsapp icone-whatsapp" aria-hidden="true"></i><span data-texto="whatsapp">(11) 94466-3638</span></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/l2sengenharia/" data-instagram><i class="icon brands fa-instagram icone-instagram" aria-hidden="true"></i><span data-texto="instagram">@l2sengenharia</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="conteudo rodape-base">
+        <p>&copy; <span data-ano>2026</span> L2S Engenharia e Construções. Todos os direitos reservados.</p>
+        <p class="rodape-credito">Design base: <a href="https://html5up.net" target="_blank" rel="noopener noreferrer">Spectral by HTML5 UP</a></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.scrollex.min.js"></script>
+  <script src="assets/js/jquery.scrolly.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

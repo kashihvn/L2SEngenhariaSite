@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# ATENÇÃO: confira se este é o endereço real do site.
+Sitemap: https://l2sengenharia.com.br/sitemap.xml
