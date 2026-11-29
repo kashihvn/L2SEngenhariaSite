@@ -1,0 +1,211 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>L2S Orçamento</title>
+		<link rel="icon" href="images/logoicon.png" type="image/png"/>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="index.html"><img src="images/logonosub.png" alt="L2S" style="max-height: 40px; width: auto; vertical-align: middle;"/></a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="index.html">Página Inicial</a></li>
+											<li><a href="orcamento.html">Orçamento</a></li>
+											<li><a href="#footer" class="more scrolly">Fale Conosco</a></li>
+
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<article id="main">
+						<section class="wrapper style5">
+							<div class="inner">
+
+								<section>
+									<h4>Sobre o orçamento</h4>
+									<p>Faça uma simulação rápida do seu projeto! Preencha os dados abaixo para receber uma estimativa instantânea de custo. Vale lembrar que este valor é uma previsão inicial para ajudar no seu planejamento, e o orçamento exato será definido após uma visita técnica.</p>
+									<!--<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
+									This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
+									This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
+									<hr />-->
+
+								</section>
+
+								<section>
+										<section id="simulador">
+											<h4>Formulário</h4>
+											<form onsubmit="event.preventDefault();">
+												<div class="row gtr-uniform">
+													
+													<!-- Tipo de Serviço -->
+													<div class="col-12">
+														<select name="servico" id="servico">
+															<option value="">- Escolha o tipo de serviço -</option>
+															<option value="1500">Construção Residencial</option>
+															<option value="1800">Construção Comercial</option>
+															<option value="800">Reformas Completas</option>
+															<option value="400">Pintura e Acabamento</option>
+														</select>
+													</div>
+
+													<!-- Metragem -->
+													<div class="col-6 col-12-xsmall">
+														<input type="number" name="area" id="area" value="" placeholder="Metragem (Ex: 50m²)" />
+													</div>
+
+														<!-- Padrão de Acabamento -->
+													<div class="col-6 col-12-xsmall">
+														<select name="acabamento" id="acabamento">
+															<option value="">- Padrão de Acabamento -</option>
+															<option value="1">Básico</option>
+															<option value="1.3">Médio</option>
+															<option value="1.8">Alto Padrão</option>
+														</select>
+													</div>
+
+													<!-- Local da Obra -->
+													<div class="col-12">
+														<select name="cidade" id="cidade">
+															<option value="">- Selecione a cidade da obra -</option>
+															<option value="São Paulo">São Paulo</option>
+															<option value="Guarulhos">Guarulhos</option>
+															<option value="ABC Paulista">ABC Paulista</option>
+															<option value="Osasco">Osasco</option>
+															<option value="Barueri">Barueri</option>
+															<option value="Santana de Parnaíba">Santana de Parnaíba</option>
+															<option value="Cotia">Cotia</option>
+															<option value="Taboão da Serra">Taboão da Serra</option>
+															<option value="Outra (Região Metropolitana)">Outra (Região Metropolitana)</option>
+														</select>
+													</div>
+
+													<!-- NOVO CAMPO: Descrição Opcional (Ocupa a linha toda) -->
+													<!-- Descrição Opcional -->
+													<div class="col-12">
+														<textarea name="descricao" id="descricao" rows="4" placeholder="Fale um pouco sobre o serviço. Ex: Gostaria de incluir pintura externa; Pretendo iniciar a obra em 2 meses; O terreno já está limpo para construir, etc."></textarea>
+													</div>
+
+													<!-- Local onde o resultado vai aparecer -->
+													<div class="col-12" id="resultado-box" style="display: none; margin-top: 20px;">
+														<div style="background: #ffffff; border: 1px solid #e5e7eb; border-left: 5px solid #25D366; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); text-align: center;">
+															<span style="color: #6b7280; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; display: block; margin-bottom: 5px;">Estimativa do Projeto</span>
+															<h2 id="valor-total" style="color: #1f2937; font-size: 2.2em; font-weight: 800; margin: 0 0 5px 0; padding: 0; border: none; letter-spacing: -1px;">R$ 0,00</h2>
+															<p style="color: #9ca3af; font-size: 0.85em; margin: 0; font-style: italic;">*Este valor é uma previsão aproximada com base nos dados informados.</p>
+														</div>
+													</div>
+
+													<!-- Botões de Ação -->
+													<div class="col-12">
+														<ul class="actions fit">
+															<li><button type="button" class="button secundary fit" onclick="calcularOrcamento()">Simular Orçamento</button></li>
+															<li id="li-whatsapp" style="display: none;"><button type="button" class="button primary fit" onclick="enviarWhatsApp()"></i><i class="icon brands fa-whatsapp" style="margin-right: 10px; color: #ffffff;"></i>Enviar para WhatsApp</button></li>
+															
+														</ul>
+													</div>
+
+												</div>
+										</form>
+								</section>
+
+								<!--<section>
+									<h4>Image</h4>
+									<h5>Fit</h5>
+									<div class="box alt">
+										<div class="row gtr-50 gtr-uniform">
+											<div class="col-12"><span class="image fit"><img src="images/banner.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
+											<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
+										</div>
+									</div>
+									<h5>Left &amp; Right</h5>
+									<p><span class="image left"><img src="images/pic04.jpg" alt="" /></span>Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo, tempus sed finibus eget, fringilla quis risus. Maecenas et lorem quis sem varius sagittis et a est. Maecenas iaculis iaculis sem. Donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien. Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo, tempus sed finibus eget, fringilla quis risus. Maecenas et lorem quis sem varius sagittis et a est. Maecenas iaculis iaculis sem. Donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien.</p>
+									<p><span class="image right"><img src="images/pic05.jpg" alt="" /></span>Vestibulum ultrices risus velit, sit amet blandit massa auctor sit amet. Sed eu lectus sem. Phasellus in odio at ipsum porttitor mollis id vel diam. Praesent sit amet posuere risus, eu faucibus lectus. Vivamus ex ligula, tempus pulvinar ipsum in, auctor porta quam. Proin nec dui cursus, posuere dui eget interdum. Fusce lectus magna, sagittis at facilisis vitae, pellentesque at etiam. Quisque posuere leo quis sem commodo, vel scelerisque nisi scelerisque. Suspendisse id quam vel tortor tincidunt suscipit. Nullam auctor orci eu dolor consectetur, interdum ullamcorper ante tincidunt. Mauris felis nec felis elementum varius. Nam sapien ante, varius in pulvinar vitae, rhoncus id massa. Donec varius ex in mauris ornare, eget euismod urna egestas. Etiam lacinia tempor ipsum, sodales porttitor justo. Aliquam dolor quam, semper in tortor eu, volutpat efficitur quam. Fusce nec fermentum nisl. Aenean erat diam, tempus aliquet erat. Etiam iaculis nulla ipsum, et pharetra libero rhoncus ut. Phasellus rutrum cursus velit, eget condimentum nunc blandit vel. In at pulvinar lectus. Morbi diam ante, vulputate et imperdiet eget, fermentum non dolor. Ut eleifend sagittis tincidunt. Sed viverra commodo mi, ac rhoncus justo. Duis neque ligula, elementum ut enim vel, posuere finibus justo. Vivamus facilisis maximus nibh quis pulvinar. Quisque hendrerit in ipsum id tellus facilisis fermentum. Proin mauris dui.</p>
+								</section>
+
+							</div>
+						</section>-->
+					</article>
+
+					<!--<section id="cta" class="wrapper style4">
+						<div class="inner">
+							<header>
+								<h2>Fale com a L2S</h2>
+								<p>Solicite uma visita técnica ou orçamento sem compromisso.</p>
+							</header>
+							<ul class="actions fit">
+								<li><a href="https://web.whatsapp.com/send?phone=5511944663638" class="button fit"><i class="icon brands fa-whatsapp" style="margin-right: 10px; color: #25D366;"></i>WhatsApp</a></li>
+							</ul>
+						</div>
+					</section>-->
+
+				<!-- Footer -->
+					<footer id="footer">
+						
+						<!-- Seção de Contatos Escritos -->
+						<div style="margin-bottom: 3em;">
+							<p style="margin-bottom: 1.5em; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">Fale Conosco</p>
+							
+							<!-- E-mail -->
+							<p style="margin: 0.5em 0;">
+								<i class="icon solid fa-envelope" style="margin-right: 10px;"></i>
+								<a href="mailto:contato@l2sengenharia.com.br" style="border-bottom: none; color: inherit; text-decoration: none;">contato@l2sengenharia.com.br</a>
+							</p>
+							
+							<!-- WhatsApp -->
+							<p style="margin: 0.5em 0;">
+								<i class="icon brands fa-whatsapp" style="margin-right: 10px; color: #25D366;"></i>
+								<a href="https://api.whatsapp.com/send?phone=5511944663638" target="_blank" style="border-bottom: none; color: inherit; text-decoration: none;">(11) 94466-3638</a>
+							</p>
+							
+							<!-- Instagram -->
+							<p style="margin: 0.5em 0;">
+								<i class="icon brands fa-instagram" style="margin-right: 10px; color: #E1306C;"></i>
+								<a href="https://www.instagram.com/l2sengenharia/" target="_blank" style="border-bottom: none; color: inherit; text-decoration: none;">@l2sengenharia</a>
+							</p>
+						</div>
+
+						<!-- Direitos Autorais -->
+						<ul class="copyright">
+							<li>&copy; L2S Engenharia e Construções. Todos os direitos reservados.</li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="script.js"></script>
+
+	</body>
+</html>
